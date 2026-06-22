@@ -3,3 +3,6 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
+data/raw/
+outputs/portfolio_research/*/
+!outputs/portfolio_research/20260622T080319Z/
