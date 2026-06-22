@@ -1,0 +1,12 @@
+include: base.yaml
+data:
+  end_date: "2023-12-31"
+  max_symbols: 15
+universe:
+  size: 15
+backtest:
+  initial_training_days: 548
+  split:
+    development_fraction: 0.80
+run:
+  mode: development

@@ -1,0 +1,103 @@
+project:
+  seed: 42
+  output_root: outputs/portfolio_research
+  data_dir: data
+
+data:
+  source: binance_public
+  quote_asset: USDT
+  interval: 1d
+  timezone: UTC
+  start_date: "2021-01-01"
+  end_date: "2025-12-31"
+  use_archive_monthly: true
+  max_symbols: 35
+  default_symbols:
+    - BTCUSDT
+    - ETHUSDT
+    - BNBUSDT
+    - XRPUSDT
+    - ADAUSDT
+    - SOLUSDT
+    - DOGEUSDT
+    - TRXUSDT
+    - LINKUSDT
+    - LTCUSDT
+    - BCHUSDT
+    - DOTUSDT
+    - AVAXUSDT
+    - MATICUSDT
+    - ATOMUSDT
+    - UNIUSDT
+    - ETCUSDT
+    - XLMUSDT
+    - FILUSDT
+    - NEARUSDT
+    - APTUSDT
+    - ARBUSDT
+    - OPUSDT
+    - INJUSDT
+    - AAVEUSDT
+    - MKRUSDT
+    - RUNEUSDT
+    - SANDUSDT
+    - MANAUSDT
+    - ALGOUSDT
+    - EOSUSDT
+    - FTMUSDT
+    - ICPUSDT
+    - GRTUSDT
+    - THETAUSDT
+
+universe:
+  size: 20
+  minimum_history_days: 365
+  liquidity_lookback_days: 30
+  exclusions:
+    stablecoins: [USDCUSDT, FDUSDUSDT, TUSDUSDT, BUSDUSDT, DAIUSDT, USDPUSDT, PAXGUSDT, EURUSDT, AEURUSDT]
+    leveraged_suffixes: [UPUSDT, DOWNUSDT, BULLUSDT, BEARUSDT]
+    wrapped_or_duplicate: [WBTCUSDT, BTTCUSDT, WETHUSDT]
+
+signal:
+  lookbacks: [30, 90, 180]
+  weights: [0.40, 0.35, 0.25]
+  ema_filter: 120
+  selected_assets: 8
+  winsor_quantiles: [0.02, 0.98]
+
+risk:
+  volatility_lookback_days: 30
+  covariance_lookback_days: 365
+  target_volatility: 0.12
+  max_asset_weight: 0.25
+  allow_leverage: false
+  covariance_estimator: sample
+
+hmm:
+  states: 2
+  refit_frequency: monthly
+  training_window: expanding
+  volatility_lookback_days: 20
+  correlation_lookback_days: 60
+  turbulent_probability_low: 0.30
+  turbulent_probability_high: 0.70
+  minimum_regime_multiplier: 0.25
+  min_state_fraction: 0.05
+
+backtest:
+  rebalance_frequency: weekly
+  default_transaction_cost_bps: 20
+  annualization_days: 365
+  execution_lag_days: 1
+  initial_training_days: 730
+  split:
+    development_fraction: 0.80
+
+robustness:
+  rebalance_frequency: [weekly, monthly]
+  selected_assets: [5, 8, 10]
+  covariance_lookback_days: [180, 365, 730]
+  target_volatility: [0.10, 0.12, 0.15]
+  transaction_cost_bps: [10, 20, 40]
+  universe_size: [15, 20, 30]
+  covariance_estimator: [sample, ledoit_wolf, rmt]

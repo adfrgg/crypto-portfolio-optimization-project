@@ -1,0 +1,8 @@
+include: base.yaml
+run:
+  mode: final_holdout
+  locked_parameters:
+    selected_assets: 8
+    target_volatility: 0.12
+    covariance_lookback_days: 365
+    covariance_estimator: ledoit_wolf
