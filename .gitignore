@@ -6,3 +6,5 @@ venv/
 data/raw/
 outputs/portfolio_research/*/
 !outputs/portfolio_research/20260622T080319Z/
+outputs/portfolio_research_fee_aware/*/
+!outputs/portfolio_research_fee_aware/20260622T092645Z/

@@ -1,0 +1,47 @@
+include: development.yaml
+
+project:
+  output_root: outputs/portfolio_research_fee_aware
+
+account:
+  initial_capital_thb: 30000
+  monthly_contribution_thb: 3000
+  contribution_day: 1
+  base_currency: USDT
+  reporting_currencies: [USDT, THB]
+  usdt_thb_reference_rate: 35.0
+  thb_usdt_conversion_fee_rate: 0.0025
+  conversion_spread_bps: 10
+  conversion_slippage_bps: 5
+
+fee_aware:
+  main_model_name: momentum_vol_target_fee_aware
+  selected_assets_grid: [3, 5, 8]
+  target_volatility_grid: [0.12, 0.14, 0.16, 0.18, 0.20, 0.22, 0.25]
+  no_trade_band_grid: [0.01, 0.02, 0.03, 0.05]
+  economic_minimum_grid_usdt: [5, 10, 20]
+  execution_methods: [weekly_no_band, weekly_band, monthly_after_contribution, weekly_band_breach]
+  locked:
+    selected_assets: null
+    target_volatility: null
+    no_trade_band: null
+    economic_minimum_usdt: null
+    execution_method: null
+  exchange:
+    venue: Binance TH
+    taker_fee_rate: 0.001
+    maker_fee_rate: 0.001
+    thb_pair_fee_rate: 0.0025
+    default_min_notional_usdt: 5.0
+    default_step_size: 0.000001
+    default_tick_size: 0.000001
+  execution_cost_scenarios:
+    low:
+      slippage_bps: 2
+      spread_bps: 2
+    base:
+      slippage_bps: 5
+      spread_bps: 5
+    stressed:
+      slippage_bps: 10
+      spread_bps: 10
