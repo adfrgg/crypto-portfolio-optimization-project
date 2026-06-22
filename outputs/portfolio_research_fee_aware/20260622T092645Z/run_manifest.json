@@ -1,0 +1,27 @@
+{
+  "git_commit": "6277aeb314d041e53cd0059cf49c9622b47f3f72",
+  "package_versions": {
+    "pandas": "2.2.2",
+    "numpy": "2.2.6",
+    "scipy": "1.13.0",
+    "scikit-learn": "1.4.2",
+    "cvxpy": "1.9.2",
+    "pyarrow": "24.0.0",
+    "matplotlib": "3.8.4",
+    "pyyaml": "6.0.3",
+    "requests": "2.32.5"
+  },
+  "split_dates": {
+    "backtest_start": "2022-07-03 00:00:00",
+    "holdout_start": "2023-05-27 00:00:00",
+    "end": "2023-12-31 00:00:00"
+  },
+  "locked_parameters": {
+    "selected_assets": 3,
+    "target_volatility": 0.14,
+    "no_trade_band": 0.05,
+    "economic_minimum_usdt": 10.0,
+    "execution_method": "weekly_band"
+  },
+  "runtime_seconds": 50.407718999980716
+}

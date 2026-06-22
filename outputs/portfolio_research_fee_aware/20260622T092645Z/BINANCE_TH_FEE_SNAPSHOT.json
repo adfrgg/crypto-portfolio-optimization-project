@@ -1,0 +1,12 @@
+{
+  "timestamp_utc": "2026-06-22T09:26:49.027304+00:00",
+  "source_urls": [
+    "https://www.binance.th/en/faq/spot-trading/91605c2481714f41becb6951906d6927",
+    "https://www.binance.th/en/faq/spot-trading/0e9f70a2b6ed49e4884b2ee0aed26051",
+    "https://api.binance.th/api/v1/executionRules"
+  ],
+  "maker_fee": 0.001,
+  "taker_fee": 0.001,
+  "thb_usdt_conversion_fee": 0.0025,
+  "notes": "Binance TH public executionRules returned limited filters for tested symbols; missing minimum notional, lot size, and tick size use conservative configured defaults."
+}

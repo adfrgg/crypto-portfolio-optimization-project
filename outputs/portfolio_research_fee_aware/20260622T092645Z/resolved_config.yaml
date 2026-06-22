@@ -1,0 +1,206 @@
+project:
+  seed: 42
+  output_root: outputs/portfolio_research_fee_aware
+  data_dir: data
+data:
+  source: binance_public
+  quote_asset: USDT
+  interval: 1d
+  timezone: UTC
+  start_date: '2021-01-01'
+  end_date: '2023-12-31'
+  use_archive_monthly: true
+  max_symbols: 15
+  default_symbols:
+  - BTCUSDT
+  - ETHUSDT
+  - BNBUSDT
+  - XRPUSDT
+  - ADAUSDT
+  - SOLUSDT
+  - DOGEUSDT
+  - TRXUSDT
+  - LINKUSDT
+  - LTCUSDT
+  - BCHUSDT
+  - DOTUSDT
+  - AVAXUSDT
+  - MATICUSDT
+  - ATOMUSDT
+  - UNIUSDT
+  - ETCUSDT
+  - XLMUSDT
+  - FILUSDT
+  - NEARUSDT
+  - APTUSDT
+  - ARBUSDT
+  - OPUSDT
+  - INJUSDT
+  - AAVEUSDT
+  - MKRUSDT
+  - RUNEUSDT
+  - SANDUSDT
+  - MANAUSDT
+  - ALGOUSDT
+  - EOSUSDT
+  - FTMUSDT
+  - ICPUSDT
+  - GRTUSDT
+  - THETAUSDT
+universe:
+  size: 15
+  minimum_history_days: 365
+  liquidity_lookback_days: 30
+  exclusions:
+    stablecoins:
+    - USDCUSDT
+    - FDUSDUSDT
+    - TUSDUSDT
+    - BUSDUSDT
+    - DAIUSDT
+    - USDPUSDT
+    - PAXGUSDT
+    - EURUSDT
+    - AEURUSDT
+    leveraged_suffixes:
+    - UPUSDT
+    - DOWNUSDT
+    - BULLUSDT
+    - BEARUSDT
+    wrapped_or_duplicate:
+    - WBTCUSDT
+    - BTTCUSDT
+    - WETHUSDT
+signal:
+  lookbacks:
+  - 30
+  - 90
+  - 180
+  weights:
+  - 0.4
+  - 0.35
+  - 0.25
+  ema_filter: 120
+  selected_assets: 8
+  winsor_quantiles:
+  - 0.02
+  - 0.98
+risk:
+  volatility_lookback_days: 30
+  covariance_lookback_days: 365
+  target_volatility: 0.12
+  max_asset_weight: 0.25
+  allow_leverage: false
+  covariance_estimator: sample
+hmm:
+  states: 2
+  refit_frequency: monthly
+  training_window: expanding
+  volatility_lookback_days: 20
+  correlation_lookback_days: 60
+  turbulent_probability_low: 0.3
+  turbulent_probability_high: 0.7
+  minimum_regime_multiplier: 0.25
+  min_state_fraction: 0.05
+backtest:
+  rebalance_frequency: weekly
+  default_transaction_cost_bps: 20
+  annualization_days: 365
+  execution_lag_days: 1
+  initial_training_days: 548
+  split:
+    development_fraction: 0.8
+robustness:
+  rebalance_frequency:
+  - weekly
+  - monthly
+  selected_assets:
+  - 5
+  - 8
+  - 10
+  covariance_lookback_days:
+  - 180
+  - 365
+  - 730
+  target_volatility:
+  - 0.1
+  - 0.12
+  - 0.15
+  transaction_cost_bps:
+  - 10
+  - 20
+  - 40
+  universe_size:
+  - 15
+  - 20
+  - 30
+  covariance_estimator:
+  - sample
+  - ledoit_wolf
+  - rmt
+run:
+  mode: development
+account:
+  initial_capital_thb: 30000
+  monthly_contribution_thb: 3000
+  contribution_day: 1
+  base_currency: USDT
+  reporting_currencies:
+  - USDT
+  - THB
+  usdt_thb_reference_rate: 35.0
+  thb_usdt_conversion_fee_rate: 0.0025
+  conversion_spread_bps: 10
+  conversion_slippage_bps: 5
+fee_aware:
+  main_model_name: momentum_vol_target_fee_aware
+  selected_assets_grid:
+  - 3
+  - 5
+  - 8
+  target_volatility_grid:
+  - 0.12
+  - 0.14
+  - 0.16
+  - 0.18
+  - 0.2
+  - 0.22
+  - 0.25
+  no_trade_band_grid:
+  - 0.01
+  - 0.02
+  - 0.03
+  - 0.05
+  economic_minimum_grid_usdt:
+  - 5
+  - 10
+  - 20
+  execution_methods:
+  - weekly_no_band
+  - weekly_band
+  - monthly_after_contribution
+  - weekly_band_breach
+  locked:
+    selected_assets: null
+    target_volatility: null
+    no_trade_band: null
+    economic_minimum_usdt: null
+    execution_method: null
+  exchange:
+    venue: Binance TH
+    taker_fee_rate: 0.001
+    maker_fee_rate: 0.001
+    thb_pair_fee_rate: 0.0025
+    default_min_notional_usdt: 5.0
+    default_step_size: 1.0e-06
+    default_tick_size: 1.0e-06
+  execution_cost_scenarios:
+    low:
+      slippage_bps: 2
+      spread_bps: 2
+    base:
+      slippage_bps: 5
+      spread_bps: 5
+    stressed:
+      slippage_bps: 10
+      spread_bps: 10
