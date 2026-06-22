@@ -1,0 +1,12 @@
+{
+  "weights_sum_to_one": true,
+  "weights_nonnegative": true,
+  "holdings_value_reconciles": true,
+  "fees_reconcile_with_fills": true,
+  "no_same_rebalance_round_trip": true,
+  "realized_exposure_match_max_abs_diff": 0.015231950623725038,
+  "realized_exposure_match_average_abs_diff": 0.002142340328872815,
+  "target_exposure_match_exact_before_execution": true,
+  "cost_components_sum_to_total": true,
+  "all_passed": true
+}

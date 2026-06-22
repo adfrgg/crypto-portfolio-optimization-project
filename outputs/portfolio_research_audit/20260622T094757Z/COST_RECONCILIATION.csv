@@ -1,0 +1,8 @@
+cost_category,source_file,source_column,calculation_method,development_period_cost,holdout_period_cost,full_period_cost
+crypto_trading_fees_usdt,orders.parquet,trading_fee,sum actual filled notional times taker fee,4.752143830009859,6.8585660644136395,11.6107098944235
+crypto_bid_ask_spread_cost_usdt,orders.parquet,spread_cost,sum filled notional times configured half-spread proxy,1.1880359575024648,1.7146415161034099,2.902677473605875
+slippage_cost_usdt,orders.parquet,slippage_cost,sum filled notional times configured slippage proxy,2.3760719150049296,3.4292830322068197,5.80535494721175
+thb_usdt_conversion_fees_usdt,monthly_contributions.csv,conversion_fee_usdt,sum converted USDT times THB/USDT conversion fee,4.285714285714286,1.4999999999999998,5.785714285714286
+conversion_spread_usdt,monthly_contributions.csv,conversion_spread_usdt,sum converted USDT spread proxy,1.7142857142857142,0.6000000000000001,2.314285714285715
+conversion_slippage_usdt,monthly_contributions.csv,conversion_slippage_usdt,sum converted USDT conversion slippage proxy,0.8571428571428571,0.30000000000000004,1.1571428571428575
+TOTAL,derived,sum,sum of explicit cost components,15.17339455966011,14.402490612723868,29.575885172383984

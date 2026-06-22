@@ -1,0 +1,12 @@
+model_name,number_of_trades,nonzero_exposure_days,uses_execution_engine
+momentum_vol_target_fee_aware,104,490,True
+naive_weekly_full_rebalance,180,490,True
+momentum_vol_target_rmt_fee_aware,104,490,True
+btc_buy_hold,18,546,True
+btc_vol_target,6,546,True
+btc_exposure_matched,278,490,True
+equal_weight_crypto,304,546,True
+equal_weight_vol_target,15,462,True
+equal_weight_exposure_matched,389,490,True
+inverse_volatility,540,546,True
+inverse_volatility_exposure_matched,560,511,True
