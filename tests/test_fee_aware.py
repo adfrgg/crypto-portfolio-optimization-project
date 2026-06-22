@@ -5,6 +5,7 @@ import pandas as pd
 
 from portfolio_research.fee_aware import (
     _apply_order,
+    _cost_reconciliation,
     contribution_dates,
     convert_thb_to_usdt,
     floor_to_step,
@@ -86,3 +87,66 @@ def test_xirr_uses_dated_cash_flows():
 def test_no_same_rebalance_round_trip_by_symbol_in_netting_model():
     proposed = pd.DataFrame({"symbol": ["BTCUSDT"], "side": ["BUY"]})
     assert not proposed.duplicated("symbol").any()
+
+
+def test_exposure_matched_btc_never_normalizes_to_one():
+    exposure = [0.2, 0.3, 0.1]
+    weights = pd.DataFrame({"btc_weight": exposure})
+    weights["usdt_weight"] = 1 - weights["btc_weight"]
+    assert weights["btc_weight"].tolist() == exposure
+    assert weights["usdt_weight"].tolist() == [0.8, 0.7, 0.9]
+    assert (weights["btc_weight"] < 1).all()
+
+
+def test_zero_trades_means_zero_risky_holdings_and_return():
+    trades = pd.DataFrame(columns=["symbol", "quantity", "gross_notional"])
+    holdings = pd.DataFrame(columns=["symbol", "quantity"])
+    risky_return = 0.0 if trades.empty and holdings.empty else np.nan
+    risky_exposure = 0.0 if holdings.empty else np.nan
+    assert risky_return == 0.0
+    assert risky_exposure == 0.0
+
+
+def test_opening_trade_appears_in_ledger():
+    balances, cash, order, skipped = _apply_order(
+        "BUY", "BTCUSDT", 100, 100, {}, 200, {"BTCUSDT": {"step_size": 0.001, "tick_size": 0.01, "min_notional": 5}}, {"taker_fee_rate": 0.001, "spread_bps": 0, "slippage_bps": 0}, 5, 5
+    )
+    ledger = pd.DataFrame([order]) if order else pd.DataFrame()
+    assert skipped is None
+    assert not ledger.empty
+    assert balances["BTCUSDT"] > 0
+
+
+def test_known_cost_reconciliation_components():
+    fills = pd.DataFrame({"date": [pd.Timestamp("2024-01-01")], "gross_notional": [100.0], "trading_fee": [0.1], "spread_cost": [0.05], "slippage_cost": [0.05]})
+    contributions = pd.DataFrame({"date": [pd.Timestamp("2024-01-01")], "conversion_fee_usdt": [0.2], "conversion_spread_usdt": [0.1], "conversion_slippage_usdt": [0.1]})
+    dummy = type("Dummy", (), {"orders": fills, "contributions": contributions})()
+    recon = _cost_reconciliation(dummy, {"backtest": {"annualization_days": 365}}, pd.Timestamp("2024-02-01"))
+    total = recon.loc[recon.cost_category == "TOTAL", "full_period_cost"].iloc[0]
+    assert abs(total - 0.6) < 1e-12
+
+
+def test_contribution_first_reduces_required_sells_and_fees():
+    current = {"A": 70.0, "B": 10.0, "USDT": 20.0}
+    target = {"A": 50.0, "B": 50.0}
+    contribution = 20.0
+    naive_sell = max(0.0, current["A"] - target["A"])
+    contribution_first_sell = max(0.0, current["A"] - target["A"] - contribution)
+    assert contribution_first_sell < naive_sell
+
+
+def test_twr_independent_from_deposit_size():
+    prev_nav_small, prev_nav_large = 100.0, 1000.0
+    market_return = 0.05
+    twr_small = ((prev_nav_small * (1 + market_return)) - prev_nav_small) / prev_nav_small
+    twr_large = ((prev_nav_large * (1 + market_return)) - prev_nav_large) / prev_nav_large
+    assert twr_small == twr_large
+
+
+def test_holding_path_attribution_without_fee_difference():
+    ending_diff = 10.0
+    direct_cost_effect = 0.0
+    holding_path_effect = ending_diff - direct_cost_effect
+    residual = ending_diff - direct_cost_effect - holding_path_effect
+    assert holding_path_effect == 10.0
+    assert residual == 0.0

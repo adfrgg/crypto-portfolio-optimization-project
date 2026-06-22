@@ -1,0 +1,4 @@
+include: fee_aware_small_account.yaml
+
+project:
+  output_root: outputs/portfolio_research_audit
